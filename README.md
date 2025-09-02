@@ -9,7 +9,7 @@ Activate .venv and then ```python main.py``` and ask your question.
 
 
 1. it doesn't understand "last event" but understands "first event".
-Well it does. For now it's just a phrasing problem "first event of/in 2022" gives no results, but "first event of the year 2022" works as intended. But with first and last. (although they are always 2 events in the list)
+Well it does. For now it's just a phrasing problem "first event of/in 2022" gives no results, but "first event of the year 2022" works as intended. Both with first and last. (although they are always 2 events in the list)
 1. when asked about two cities, will only list the events from one
 1. doesn't understand countries. 
 1. it doesn't process information as in counting events
