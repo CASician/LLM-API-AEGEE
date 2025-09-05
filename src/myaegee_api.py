@@ -2,7 +2,7 @@ import requests
 from datetime import datetime, timedelta
 from typing import Dict, Any, Tuple, List, Optional
 
-BASE_URL = "https://my.aegee.eu/api/events"
+BASE_URL = "https://my.aegee.eu/api/summeruniversity"
 
 def _get_default_events_range() -> Tuple[str, str]:
     """

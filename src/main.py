@@ -21,7 +21,6 @@ functions = [
         "type": "function",
         "function": {
             "name": "get_events",
-            # Definizione tool per function calling aggiornata
             "description": "Obtain list of events from MyAEGEE with specific dates.",
             "parameters": {
                 "type": "object",
@@ -37,29 +36,29 @@ functions = [
 ]
 
 def run():
-    query = input("Prompt: ")
+    while True:
+        query = input("\n Prompt: ")
 
-    response = ask_llm(query, functions)
+        response = ask_llm(query, functions)
 
-    tool_call = response.choices[0].message.tool_calls
-    if tool_call:
-        args = json.loads(tool_call[0].function.arguments)
-        events = get_events(**args)
+        tool_call = response.choices[0].message.tool_calls
+        if tool_call:
+            args = json.loads(tool_call[0].function.arguments)
+            events = get_events(**args)
 
-        if not events:
-            print("No event found.")
-            return
+            if not events:
+                print("No event found.")
 
-        # costruisci output leggibile con più dettagli
-        formatted = "\n".join([
-            f"({format_date(e.get('starts', '??'))} → {format_date(e.get('ends', '??'))})"
-            f" - {e.get('name', 'No name')}"
-            f" - {e.get('locations', [{}])[0].get('name', 'Location not specified') if e.get('locations') else 'Location not specified'}"
-            for e in events
-        ])
-        print("Events found:\n", formatted)
-    else:
-        print(response.choices[0].message.content)
+            if events:
+                formatted = "\n".join([
+                    f"({format_date(e.get('starts', '??'))} → {format_date(e.get('ends', '??'))})"
+                    f" - {e.get('name', 'No name')}"
+                    f" - {e.get('locations', [{}])[0].get('name', 'Location not specified') if e.get('locations') else 'Location not specified'}"
+                    for e in events
+                ])
+                print("Events found:\n", formatted)
+        else:
+            print(response.choices[0].message.content)
 
 if __name__ == "__main__":
     run()
